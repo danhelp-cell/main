@@ -4,17 +4,28 @@ This file provides guidance for AI assistants (including Claude) working with th
 
 ## Repository Overview
 
-This is a newly initialized repository (`danhelp-cell/main`). It does not yet contain application code, build tooling, or tests. This document should be updated as the project evolves.
+This is the `danhelp-cell/main` repository. It contains a small Node.js +
+Express web application (a JSON API plus a static frontend) that serves as the
+project's foundation, along with its Cloud Agent environment configuration.
 
 **Remote:** `origin` points to a local Git proxy.
-**Primary branch:** `main` (not yet created — the repository has no commits).
+**Primary branch:** `main`.
 
 ## Project Structure
 
 ```
 .
-├── CLAUDE.md          # This file — AI assistant guidance
-└── .git/              # Git repository metadata
+├── CLAUDE.md                 # This file — AI assistant guidance
+├── README.md                 # Project overview and usage
+├── package.json              # Scripts and dependencies
+├── eslint.config.js          # ESLint flat config
+├── src/
+│   ├── app.js                # Express app factory (routes + static serving)
+│   └── server.js             # HTTP server entry point
+├── public/                   # Static frontend (HTML/CSS/JS)
+├── test/                     # Automated tests (node:test)
+└── .cursor/
+    └── environment.json      # Cloud Agent environment config
 ```
 
 > **Note:** Update this section as directories and files are added to the project.
@@ -29,15 +40,17 @@ This is a newly initialized repository (`danhelp-cell/main`). It does not yet co
 
 ### Building & Running
 
-_No build system configured yet._ Update this section when a build tool (e.g., npm, cargo, make, gradle) is added.
+- `npm ci` — install dependencies from the lockfile.
+- `npm run dev` — start the dev server with live reload on http://localhost:3000.
+- `npm start` — start the server (production-style).
 
 ### Testing
 
-_No test framework configured yet._ Update this section when tests are introduced.
+- `npm test` — run the test suite using Node's built-in test runner (`node --test`).
 
 ### Linting & Formatting
 
-_No linter or formatter configured yet._ Update this section when tooling is added.
+- `npm run lint` — lint the codebase with ESLint (flat config in `eslint.config.js`).
 
 ## Coding Conventions
 
@@ -54,6 +67,11 @@ The following general conventions should be followed until project-specific stan
 | File | Purpose |
 |------|---------|
 | `CLAUDE.md` | AI assistant guidance (this file) |
+| `README.md` | Project overview and usage |
+| `package.json` | Scripts and dependencies |
+| `src/app.js` | Express app factory (routes + static serving) |
+| `src/server.js` | HTTP server entry point |
+| `.cursor/environment.json` | Cloud Agent environment config |
 
 > **Note:** Expand this table as the project grows.
 

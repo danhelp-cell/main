@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>main · starter app</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <main class="card">
+      <div class="badge" id="status">
+        <span class="dot"></span>
+        <span id="status-text">checking&hellip;</span>
+      </div>
+      <h1>main</h1>
+      <p class="subtitle">A foundational web app, wired up and ready for Cloud Agents.</p>
+
+      <form id="greet-form" autocomplete="off">
+        <label for="name">Your name</label>
+        <div class="row">
+          <input id="name" name="name" type="text" placeholder="Ada Lovelace" />
+          <button type="submit">Greet</button>
+        </div>
+      </form>
+
+      <output id="result" class="result" aria-live="polite"></output>
+
+      <footer>
+        <code>GET /api/health</code>
+        <code>GET /api/greeting?name=</code>
+      </footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
